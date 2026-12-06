@@ -1,0 +1,76 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Local project notes and optional development helpers
+PHASE*_SUMMARY.md
+CHANGELOG.md
+SETUP.md
+DOCKER_NOTE.md
+Makefile
+dev.ps1
+
+# Python and packaging
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+build/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test, lint, and type-check caches/reports
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local data and generated model outputs
+data/
+*.db
+*.sqlite
+models/*.bin
+models/*.pt
+models/*.json
+!models/.gitkeep
+
+# Notebooks and generated notebook state
+.ipynb_checkpoints/
+
+# Docker state, logs, and operating-system files
+docker-data/
+*.log
+logs/
+.DS_Store
+Thumbs.db
+Desktop.ini
