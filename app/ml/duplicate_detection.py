@@ -2,9 +2,7 @@
 
 from typing import Optional
 
-import numpy as np
-from pgvector.sqlalchemy import Vector
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import Issue
@@ -30,6 +28,7 @@ class DuplicateDetector:
         repository_id: Optional[int] = None,
         k: int = 10,
         exclude_issue_id: Optional[int] = None,
+        cross_repository: bool = False,
     ) -> list[dict]:
         """Find similar issues using semantic search.
         
@@ -39,6 +38,7 @@ class DuplicateDetector:
             repository_id: Optional repository filter
             k: Number of results to return
             exclude_issue_id: Optional issue ID to exclude from results
+            cross_repository: Search all repositories when True
             
         Returns:
             List of dicts with keys: issue_id, number, title, similarity, state, closed_at
@@ -49,6 +49,7 @@ class DuplicateDetector:
         # Build query with pgvector similarity search
         query = select(
             Issue.id,
+            Issue.repository_id,
             Issue.number,
             Issue.title,
             Issue.state,
@@ -62,7 +63,7 @@ class DuplicateDetector:
         )
         
         # Filter by repository if specified
-        if repository_id is not None:
+        if repository_id is not None and not cross_repository:
             query = query.where(Issue.repository_id == repository_id)
         
         # Exclude the issue itself
@@ -83,6 +84,7 @@ class DuplicateDetector:
             
             similar_issues.append({
                 "issue_id": row.id,
+                "repository_id": row.repository_id,
                 "number": row.number,
                 "title": row.title,
                 "similarity": float(similarity),
@@ -115,6 +117,7 @@ class DuplicateDetector:
         session: AsyncSession,
         issue: Issue,
         k: int = 5,
+        cross_repository: bool = False,
     ) -> list[dict]:
         """Get duplicate candidates for an issue.
         
@@ -138,6 +141,7 @@ class DuplicateDetector:
             repository_id=issue.repository_id,
             k=k,
             exclude_issue_id=issue.id,
+            cross_repository=cross_repository,
         )
         
         # Add category to each candidate

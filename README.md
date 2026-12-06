@@ -33,5 +33,11 @@ Run the tests with `pytest` and lint with `ruff check .`.
 
 - `python scripts/fetch_issues.py` collects and preprocesses public GitHub issues. Set `GITHUB_TOKEN` for higher API limits.
 - `python scripts/prepare_splits.py` creates chronological train, validation, and test metadata to reduce temporal leakage.
+- `python scripts/generate_embeddings.py` creates embeddings for stored issues.
+- `python scripts/evaluate_duplicates.py` compares TF-IDF with embeddings for same-repository and cross-repository retrieval.
+
+## Evaluation status
+
+The current collection contains about 410 issues, which is a small pilot dataset. Evaluation uses only manually reviewed duplicate pairs in `eval/duplicate_ground_truth.csv`; add a row for each confirmed pair and include the reviewer and source. The evaluator refuses to substitute title similarity for ground truth. Until reviewed pairs are added, there are no reliable retrieval metrics to report. A cross-encoder reranker is deferred until the labeled set is large enough to compare it fairly.
 
 Generated dataset metadata and local credentials are kept out of commits. Start with `.env.example` for configuration.

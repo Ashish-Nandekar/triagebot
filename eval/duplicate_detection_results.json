@@ -1,13 +1,5 @@
 {
-  "model": "sentence-transformers/all-MiniLM-L6-v2",
-  "method": "semantic_embeddings_cosine",
-  "metrics": {
-    "recall@1": 0.0,
-    "recall@5": 0.0,
-    "recall@10": 0.0,
-    "mrr": 0.0
-  },
-  "test_cases": 2,
-  "embedding_dim": 384,
-  "similarity_threshold": 0.8
+  "status": "superseded",
+  "reason": "These preliminary metrics used title-similarity pseudo-labels and only two cases. They are not a valid duplicate-detection evaluation.",
+  "next_step": "Add manually reviewed pairs to duplicate_ground_truth.csv and run scripts/evaluate_duplicates.py."
 }
